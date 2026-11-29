@@ -22,8 +22,9 @@
 #   covers model inference (including the Responses API) without granting
 #   every `Microsoft.CognitiveServices/*` data action.
 #
-# * **Storage.** No public blobs; shared keys and public network access
-#   are enabled so the Portal can browse the container.
+# * **Storage.** No public blobs; shared keys are enabled. Network access
+#   defaults to Deny (tenant policy "Storage accounts should restrict network
+#   access"); trusted Azure services and the Foundry resource are allowed.
 # -----------------------------------------------------------------------------
 
 module "region_code" {
@@ -134,7 +135,12 @@ resource "azurerm_storage_account" "this" {
   allow_nested_items_to_be_public = false
 
   network_rules {
-    default_action = "Allow"
+    default_action = "Deny"
+    bypass         = ["AzureServices"]
+
+    private_link_access {
+      endpoint_resource_id = azurerm_cognitive_account.this.id
+    }
   }
 
   blob_properties {

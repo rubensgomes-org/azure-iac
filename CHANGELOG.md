@@ -30,6 +30,9 @@ premise.
 
 ### Fixed
 
+- `foundry-resource`: storage network access defaults to Deny to satisfy
+  tenant policy "Storage accounts should restrict network access".
+
 ## [0.0.82] - 2026-11-11
 
 ### Added
