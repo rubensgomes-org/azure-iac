@@ -112,7 +112,7 @@ jobs:
 
       - name: SonarCloud scan (quality gate blocks the release)
         if: ${{ inputs.run_sonar }}
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
