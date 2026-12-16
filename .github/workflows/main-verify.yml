@@ -176,6 +176,6 @@ jobs:
       # sonar.qualitygate.wait=true in sonar-project.properties makes this
       # blocking, so a commit that fails the gate fails this check.
       - name: SonarCloud scan (main)
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
